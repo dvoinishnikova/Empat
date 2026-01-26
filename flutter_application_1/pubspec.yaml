@@ -56,6 +56,16 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+  assets:
+    - assets/myavatar.jpg
+    - assets/photo1.jpg
+    - assets/photo2.png
+    - assets/photo3.jpg
+    - assets/photo4.jpg
+    - assets/photo5.jpg
+    - assets/photo6.jpg
+    - assets/photo7.jpg
+
 
   # To add assets to your application, add an assets section, like this:
   # assets:
