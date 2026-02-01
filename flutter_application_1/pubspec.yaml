@@ -30,6 +30,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  video_player: ^2.6.1
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
@@ -57,14 +58,7 @@ flutter:
   # the material Icons class.
   uses-material-design: true
   assets:
-    - assets/myavatar.jpg
-    - assets/photo1.jpg
-    - assets/photo2.png
-    - assets/photo3.jpg
-    - assets/photo4.jpg
-    - assets/photo5.jpg
-    - assets/photo6.jpg
-    - assets/photo7.jpg
+    - assets/meme.gif
 
 
   # To add assets to your application, add an assets section, like this:

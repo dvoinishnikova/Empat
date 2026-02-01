@@ -6,348 +6,278 @@ void main() {
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
-
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Instagram',
+    return const MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: InstagramPage(),
+      home: MyHomePage(title: 'Meme App'),
     );
   }
 }
 
-class InstagramPage extends StatelessWidget {
-  InstagramPage({super.key});
+class MyHomePage extends StatefulWidget {
+  const MyHomePage({super.key, required this.title});
+  final String title;
 
-  final List<String> avatarsPhotos = [
-    'assets/myavatar.jpg',
-    'assets/photo1.jpg',
-    'assets/photo2.png',
-    'assets/photo3.jpg',
-    'assets/photo4.jpg'
+  @override
+  State<MyHomePage> createState() => _MyHomePageState();
+}
+
+class _MyHomePageState extends State<MyHomePage>
+    with SingleTickerProviderStateMixin {
+  int _cindex = 0;
+  late TabController controller;
+
+  final List<Widget> tabs = const [
+    HomeTab(),
+    ProfilePage(),
+    SettingsPage(),
   ];
 
-  final List<String> postsPhotos = [
-    'assets/photo5.jpg',
-    'assets/photo6.jpg',
-    'assets/photo7.jpg',
-  ];
-  final List<String> postsAvatars = [
-    'assets/photo1.jpg',
-    'assets/photo3.jpg',
-    'assets/photo2.png',
-  ];
-  final List<int> likesCount = [120, 340, 75];
-  final List<int> commentsCount = [15, 27, 5];
-  final List<int> sharesCount = [3, 10, 1];
-  final List<int> repostsCount = [3, 2, 1];
-  final List<String> postsTime = [
-    "2 дн. тому",
-    "5 год тому",
-    "18 січня",
-  ];
-  final List<String> postsDescription = [
-    "Обговорюємо майбутнє ШІ та нові стартапи 🚀",
-    "Рефлексії про підприємництво та свободу слова 💡",
-    "Незабутній день на зйомках нового фільму 🎬",
-  ];
+  @override
+  void initState() {
+    super.initState();
+    controller = TabController(length: tabs.length, vsync: this);
+    controller.addListener(() {
+      if (!controller.indexIsChanging) {
+        setState(() => _cindex = controller.index);
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.black,
       appBar: AppBar(
-        backgroundColor: Colors.black,
-        elevation: 2,
-        shadowColor: Colors.grey,
-        centerTitle: true,
-        title: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: const [
-            Text(
-              "Instagram",
-              style: TextStyle(color: Colors.white),
-            ),
-            SizedBox(width: 6),
-            Icon(
-              Icons.keyboard_arrow_down,
-              color: Colors.white,
-              size: 22,
-            ),
-          ],
-        ),
-        leading: IconButton(
-          icon: const Icon(Icons.add_outlined, color: Colors.white, size: 36),
-          onPressed: () {},
-        ),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.favorite_border, color: Colors.white, size: 36),
-            onPressed: () {},
-          ),
-        ],
+        title: const Text("Meme App 😂")
       ),
 
-      body: ListView(
-        children: [
-          SizedBox(
-            height: 130,
-            child: ListView.builder(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              itemCount: avatarsPhotos.length,
-              itemBuilder: (context, index) {
-                return Padding(
-                  padding: const EdgeInsets.only(right: 16),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      SizedBox(
-                        width: 90,
-                        height: 90,
-                        child: Stack(
-                          children: [
-                            index == 0
-                                ? CircleAvatar(
-                                    radius: 45,
-                                    backgroundImage: AssetImage(avatarsPhotos[index]),
-                                  )
-                                : Container(
-                                    width: 90,
-                                    height: 90,
-                                    decoration: const BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      gradient: LinearGradient(
-                                        colors: [
-                                          Color(0xFFFEDA75),
-                                          Color(0xFFFA7E1E),
-                                          Color(0xFFD62976),
-                                          Color(0xFF962FBF),
-                                          Color(0xFF4F5BD5),
-                                        ],
-                                        begin: Alignment.topLeft,
-                                        end: Alignment.bottomRight,
-                                      ),
-                                    ),
-                                    child: Padding(
-                                      padding: const EdgeInsets.all(3),
-                                      child: Container(
-                                        decoration: const BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          color: Colors.black,
-                                        ),
-                                        child: Padding(
-                                          padding: const EdgeInsets.all(3),
-                                          child: CircleAvatar(
-                                            backgroundImage: AssetImage(avatarsPhotos[index]),
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                            if (index == 0)
-                              Positioned(
-                                bottom: 0,
-                                right: 0,
-                                child: Container(
-                                  width: 28,
-                                  height: 28,
-                                  decoration: const BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    color: Colors.white,
-                                  ),
-                                  child: const Icon(
-                                    Icons.add,
-                                    color: Colors.black,
-                                    size: 18,
-                                  ),
-                                ),
-                              ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        index == 0 ? "Ваша розповідь" : "username",
-                        style: const TextStyle(color: Colors.white, fontSize: 12),
-                      ),
-                    ],
-                  ),
-                );
+      drawer: Drawer(
+        child: ListView(
+          children: [
+            const DrawerHeader(
+              decoration: BoxDecoration(color: Colors.blue),
+              child: Text("Drawer", style: TextStyle(color: Colors.white, fontSize: 20)),
+            ),
+            ListTile(
+              title: const Text("Home"),
+              leading: const Icon(Icons.home),
+              onTap: () {
+                Navigator.pop(context);
+                controller.animateTo(0);
               },
             ),
-          ),
-
-          ...List.generate(postsPhotos.length, (index) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Row(
-                        children: [
-                          CircleAvatar(
-                            radius: 20,
-                            backgroundImage: AssetImage(postsAvatars[index]),
-                          ),
-                          const SizedBox(width: 10),
-                          const Text(
-                            "username",
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ],
-                      ),
-                      const Icon(Icons.more_horiz, color: Colors.white),
-                    ],
-                  ),
-                ),
-                Container(
-                  height: 250,
-                  width: double.infinity,
-                  decoration: BoxDecoration(
-                    image: DecorationImage(
-                      image: AssetImage(postsPhotos[index]),
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-                ),
-                Padding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Row(
-                          children: [
-                            const Icon(Icons.favorite_border,
-                                color: Colors.white),
-                            const SizedBox(width: 4),
-                            Text("${likesCount[index]}",
-                                style: const TextStyle(color: Colors.white)),
-                            const SizedBox(width: 12),
-
-                            const Icon(Icons.chat_bubble_outline,
-                                color: Colors.white),
-                            const SizedBox(width: 4),
-                            Text("${commentsCount[index]}",
-                                style: const TextStyle(color: Colors.white)),
-                            const SizedBox(width: 12),
-
-                            const Icon(Icons.repeat_rounded,
-                                color: Colors.white),
-                            const SizedBox(width: 4),
-                            Text("${repostsCount[index]}",
-                                style: const TextStyle(color: Colors.white)),
-                            const SizedBox(width: 12),
-
-                            const Icon(Icons.send_outlined,
-                                color: Colors.white),
-                            const SizedBox(width: 4),
-                            Text("${sharesCount[index]}",
-                                style: const TextStyle(color: Colors.white)),
-                          ],
-                        ),
-                      ),
-                      const Icon(Icons.bookmark_border,
-                          color: Colors.white),
-                    ],
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  child: Text.rich(
-                    TextSpan(
-                      style: const TextStyle(color: Colors.white),
-                      children: [
-                        const TextSpan(text: "Уподобали: "),
-                        const TextSpan(
-                          text: "user123",
-                          style: TextStyle(fontWeight: FontWeight.bold),
-                        ),
-                        const TextSpan(text: " та "),
-                        const TextSpan(
-                          text: "інші люди",
-                          style: TextStyle(fontWeight: FontWeight.bold),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                  child: Text.rich(
-                    TextSpan(
-                      children: [
-                        const TextSpan(
-                          text: "username ",
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            color: Colors.white,
-                          ),
-                        ),
-                        TextSpan(
-                          text: postsDescription[index],
-                          style: const TextStyle(color: Colors.white),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                  child: Text(
-                    postsTime[index],
-                    style: const TextStyle(color: Colors.grey, fontSize: 12),
-                  ),
-                ),
-                const SizedBox(height: 20),
-              ],
-            );
-          }),
-        ],
-      ),
-
-      bottomNavigationBar: Container(
-        height: 90,
-        decoration: BoxDecoration(
-          color: Colors.black,
-          boxShadow: [
-            BoxShadow(
-              color: Colors.grey,
-              blurRadius: 6,
-              offset: Offset(0, 4),
+            ListTile(
+              title: const Text("Profile"),
+              leading: const Icon(Icons.person),
+              onTap: () {
+                Navigator.pop(context);
+                controller.animateTo(1);
+              },
+            ),
+            ListTile(
+              title: const Text("Settings"),
+              leading: const Icon(Icons.settings),
+              onTap: () {
+                Navigator.pop(context);
+                controller.animateTo(2);
+              },
             ),
           ],
         ),
-        child: Align(
-          alignment: Alignment.topCenter,
-          child: Padding(
-            padding: const EdgeInsets.only(top: 10),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: const [
-                Icon(Icons.home, color: Colors.white, size: 28),
-                Icon(Icons.video_collection_outlined, color: Colors.white, size: 28),
-                Icon(Icons.send_outlined, color: Colors.white, size: 28),
-                Icon(Icons.search, color: Colors.white, size: 28),
-                CircleAvatar(
-                  radius: 14,
-                  backgroundImage: AssetImage('assets/myavatar.jpg'),
-                  backgroundColor: Colors.transparent,
-                ),
-              ],
+      ),
+
+
+      body: TabBarView(
+        controller: controller,
+        children: tabs,
+      ),
+
+      floatingActionButton: FloatingActionButton(
+        child: const Icon(Icons.play_arrow),
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => GifPage()),
+          );
+        },
+      ),
+      
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _cindex,
+        onTap: (index) => controller.animateTo(index),
+        items: const [
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: "Profile"),
+          BottomNavigationBarItem(icon: Icon(Icons.settings), label: "Settings"),
+        ],
+      ),
+    );
+  }
+}
+
+
+class HomeTab extends StatelessWidget {
+  const HomeTab({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.blue[100],
+      body: GestureDetector(
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => GifPage()),
+          );
+        },
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Hero(
+              tag: 'hero-meme',
+              child: Image.asset(
+                'assets/meme.gif',
+                width: 250,
+                fit: BoxFit.cover,
+              ),
             ),
-          ),
+            const SizedBox(height: 8),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16),
+              child: const Text(
+                "Коли знайшла ідеального хлопця, який займається програмуванням, але в нього вже є хлопець",
+                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                textAlign: TextAlign.center,
+              ),
+            ),
+            const SizedBox(height: 10),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16),
+              child: const Text(
+                "Відрізок із темношкірим чоловіком — це кадр із фільму «Малколм Х» режисера Спайка Лі. Кінострічка побачила світ 1992 року, тому в кадрі складно впізнати актора, але це саме він — Дензел Вашингтон, якому зараз 71 рік. Це коротке відео стало мемом, коли його почали вмонтовувати з іншими.",
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.normal, color: Colors.black87),
+                textAlign: TextAlign.center,
+              ),
+            ),
+          ],
         ),
       ),
     );
   }
 }
+
+class GifPage extends StatelessWidget {
+  const GifPage({super.key});
+  
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.blue[100],
+      body: SafeArea(
+        child: Stack(
+          children: [
+            Center(
+              child: Hero(
+                tag: 'hero-meme',
+                flightShuttleBuilder: (
+                  context,
+                  animation,
+                  direction,
+                  fromContext,
+                  toContext,
+                ) {
+                  return FadeTransition(
+                    opacity: animation,
+                    child: toContext.widget,
+                  );
+                },
+                child: Image.asset(
+                  'assets/meme.gif',
+                  width: MediaQuery.of(context).size.width * 0.9,
+                  fit: BoxFit.contain,
+                ),
+              ),
+            ),
+            Positioned(
+              top: 40,
+              left: 16,
+              child: IconButton(
+                icon: const Icon(Icons.arrow_back, color: Colors.white, size: 30),
+                onPressed: () => Navigator.pop(context),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class ProfilePage extends StatelessWidget {
+  const ProfilePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return  Column(
+      children: [
+        const SizedBox(height: 20),
+        const CircleAvatar(
+          radius: 50,
+          backgroundColor: Colors.blue,
+          child: Icon(Icons.person, size: 50, color: Colors.white),
+        ),
+        const SizedBox(height: 12),
+        const Text(
+          "User Name",
+          style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+        ),
+        const SizedBox(height: 4),
+        const Text(
+          "user@email.com",
+          style: TextStyle(fontSize: 16, color: Colors.black54),
+        ),
+        const SizedBox(height: 20),
+        ListTile(
+          leading: const Icon(Icons.logout),
+          title: const Text("Logout"),
+          onTap: () {},
+        ),
+      ],
+      );
+
+  }
+}
+
+class SettingsPage extends StatelessWidget {
+  const SettingsPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.blue[50],
+      body: ListView(
+        children: const [
+          ListTile(
+            leading: Icon(Icons.notifications),
+            title: Text("Notifications"),
+            trailing: Icon(Icons.arrow_forward_ios, size: 16),
+          ),
+          Divider(),
+          ListTile(
+            leading: Icon(Icons.lock),
+            title: Text("Privacy"),
+            trailing: Icon(Icons.arrow_forward_ios, size: 16),
+          ),
+          Divider(),
+          ListTile(
+            leading: Icon(Icons.color_lens),
+            title: Text("Theme"),
+            trailing: Icon(Icons.arrow_forward_ios, size: 16),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
