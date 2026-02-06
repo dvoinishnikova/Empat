@@ -59,6 +59,11 @@ flutter:
   uses-material-design: true
   assets:
     - assets/meme.gif
+    - assets/iphone17.png
+    - assets/tshirt.jpg
+    - assets/headphones.jpg
+    - assets/slippers.jpg
+
 
 
   # To add assets to your application, add an assets section, like this:
