@@ -14,31 +14,25 @@ class MyHomePage extends StatefulWidget {
 
 class _MyHomePageState extends State<MyHomePage>
     with SingleTickerProviderStateMixin {
-  int _currentTabIndex = 0;
-  int _cartCount = 0;
+
 
   late TabController controller;
   late List<Widget> tabs;
 
 
-  void addToCart() {
-    setState(() {
-      _cartCount++;
-    });
-  }
-
+  
   @override
   void initState() {
     super.initState();
     controller = TabController(length: 3, vsync: this);
     controller.addListener(() {
       if (!controller.indexIsChanging) {
-        setState(() => _currentTabIndex = controller.index);
+        setState(() {});
       }
     });
 
     tabs = [
-      HomeTab(onBuy: addToCart),
+      HomeTab(),
       const ProfilePage(),
       const SettingsPage(),
     ];
@@ -56,9 +50,10 @@ class _MyHomePageState extends State<MyHomePage>
     return Scaffold(
       appBar: AppBar(
         title: const Text("Shop App"),
-        actions: [
-          CartIcon(cartCount: _cartCount),
+        actions: const [
+          CartIcon(),
         ],
+        
       ),
 
       drawer: Drawer(
@@ -105,7 +100,7 @@ class _MyHomePageState extends State<MyHomePage>
       ),
 
       bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _currentTabIndex,
+        currentIndex: controller.index,
         onTap: (index) => controller.animateTo(index),
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),

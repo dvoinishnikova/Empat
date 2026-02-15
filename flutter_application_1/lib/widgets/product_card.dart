@@ -1,17 +1,19 @@
 import 'package:flutter/material.dart';
+import '../models/cart_model.dart';
+import 'package:provider/provider.dart';
 
 class ProductCard extends StatelessWidget {
   final String title;
   final String price;
   final String image;
-  final VoidCallback onBuy;
+
 
   const ProductCard({
     super.key,
     required this.title,
     required this.price,
     required this.image,
-    required this.onBuy,
+
   });
 
   @override
@@ -77,10 +79,12 @@ class ProductCard extends StatelessWidget {
                   Align(
                     alignment: Alignment.bottomLeft,
                     child: ElevatedButton.icon(
-                      onPressed: onBuy,
+                      onPressed: () {
+                        Provider.of<CartModel>(context, listen: false).addItem();
+                      },
                       icon: const Icon(Icons.shopping_cart),
                       label: const Text("Купити"),
-                    ),
+                    )
                   ),
                 ],
               ),
