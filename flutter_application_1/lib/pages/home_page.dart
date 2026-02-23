@@ -33,50 +33,7 @@ class _MyHomePageState extends State<MyHomePage> {
         
       ),
 
-      drawer: Drawer(
-        child: ListView(
-          children: [
-            const DrawerHeader(
-              decoration: BoxDecoration(color: Colors.purple),
-              child: Text(
-                "Menu",
-                style: TextStyle(color: Colors.white, fontSize: 20),
-              ),
-            ),
-            ListTile(
-              leading: const Icon(Icons.home),
-              title: const Text("Home"),
-              onTap: () {
-                Navigator.pop(context);
-                setState(() {
-                  _currentIndex = 0;
-                });
-              },
-            ),
-            ListTile(
-              leading: const Icon(Icons.person),
-              title: const Text("Profile"),
-              onTap: () {
-                Navigator.pop(context);
-                setState(() {
-                  _currentIndex = 1;
-                });
-              },
-            ),
-            ListTile(
-              leading: const Icon(Icons.settings),
-              title: const Text("Settings"),
-              onTap: () {
-                Navigator.pop(context);
-                setState(() {
-                  _currentIndex = 2;
-                });
-              },
-            ),
-          ],
-        ),
-      ),
-
+      
       body: IndexedStack(
         index: _currentIndex,
         children: _pages,
