@@ -12,38 +12,15 @@ class MyHomePage extends StatefulWidget {
   State<MyHomePage> createState() => _MyHomePageState();
 }
 
-class _MyHomePageState extends State<MyHomePage>
-    with SingleTickerProviderStateMixin {
+class _MyHomePageState extends State<MyHomePage> {
 
+  int _currentIndex = 0;
 
-  late TabController controller;
-  late List<Widget> tabs;
-
-
-  
-  @override
-  void initState() {
-    super.initState();
-    controller = TabController(length: 3, vsync: this);
-    controller.addListener(() {
-      if (!controller.indexIsChanging) {
-        setState(() {});
-      }
-    });
-
-    tabs = [
-      HomeTab(),
-      const ProfilePage(),
-      const SettingsPage(),
-    ];
-  }
-
-  @override
-  void dispose() {
-    controller.dispose();
-    super.dispose();
-  }
-
+  final List<Widget> _pages = const [
+    HomeTab(),
+    ProfilePage(),
+    SettingsPage(),
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -71,7 +48,9 @@ class _MyHomePageState extends State<MyHomePage>
               title: const Text("Home"),
               onTap: () {
                 Navigator.pop(context);
-                controller.animateTo(0);
+                setState(() {
+                  _currentIndex = 0;
+                });
               },
             ),
             ListTile(
@@ -79,7 +58,9 @@ class _MyHomePageState extends State<MyHomePage>
               title: const Text("Profile"),
               onTap: () {
                 Navigator.pop(context);
-                controller.animateTo(1);
+                setState(() {
+                  _currentIndex = 1;
+                });
               },
             ),
             ListTile(
@@ -87,28 +68,44 @@ class _MyHomePageState extends State<MyHomePage>
               title: const Text("Settings"),
               onTap: () {
                 Navigator.pop(context);
-                controller.animateTo(2);
+                setState(() {
+                  _currentIndex = 2;
+                });
               },
             ),
           ],
         ),
       ),
 
-      body: TabBarView(
-        controller: controller,
-        children: tabs,
+      body: IndexedStack(
+        index: _currentIndex,
+        children: _pages,
       ),
 
       bottomNavigationBar: BottomNavigationBar(
-        currentIndex: controller.index,
-        onTap: (index) => controller.animateTo(index),
+        currentIndex: _currentIndex,
+        onTap: (index) {
+          setState(() {
+            _currentIndex = index;
+          });
+        },
         items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: "Profile"),
-          BottomNavigationBarItem(icon: Icon(Icons.settings), label: "Settings"),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home),
+            label: "Home",
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person),
+            label: "Profile",
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.settings),
+            label: "Settings",
+          ),
         ],
       ),
     );
+
   }
 }
 
