@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
-import '../models/cart_model.dart';
 import 'package:provider/provider.dart';
 import 'package:logger/logger.dart';
+import '../models/cart_model.dart';
+import 'package:go_router/go_router.dart';
+import '../app_routes.dart';
 
 final logger = Logger();
 
@@ -57,6 +59,24 @@ class _ProductCardState extends State<ProductCard> {
     );
   }
 
+  Future<void> _openDetails() async {
+    final result = await context.push(
+      AppRoute.product.path,
+      extra: {
+        'title': widget.title,
+        'price': widget.price,
+        'image': widget.image,
+      },
+    );
+    if (!mounted) return;
+
+    if (result != null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(result.toString())),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -76,9 +96,7 @@ class _ProductCardState extends State<ProductCard> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ClipRRect(
-            borderRadius: const BorderRadius.horizontal(
-              left: Radius.circular(20),
-            ),
+            borderRadius: const BorderRadius.horizontal(left: Radius.circular(20)),
             child: SizedBox(
               width: 150,
               height: 180,
@@ -111,6 +129,7 @@ class _ProductCardState extends State<ProductCard> {
                     ),
                   ),
                   const SizedBox(height: 8),
+
                   _isLoading
                       ? const Center(child: CircularProgressIndicator())
                       : Column(
@@ -125,15 +144,25 @@ class _ProductCardState extends State<ProductCard> {
                               ),
                             ),
                             const SizedBox(height: 6),
+
                             OutlinedButton.icon(
                               onPressed: () => _buy(useAwait: false),
                               icon: const Icon(Icons.schedule),
                               label: const Text("Купити (then)"),
                               style: OutlinedButton.styleFrom(
                                 foregroundColor: Colors.deepPurple,
-                                side: const BorderSide(
-                                  color: Colors.deepPurple,
-                                ),
+                                side: const BorderSide(color: Colors.deepPurple),
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+
+                            ElevatedButton.icon(
+                              onPressed: _openDetails,
+                              icon: const Icon(Icons.arrow_forward),
+                              label: const Text("Перейти на деталі"),
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: Colors.deepPurple.shade200,
+                                foregroundColor: Colors.white,
                               ),
                             ),
                           ],

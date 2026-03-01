@@ -1,51 +1,48 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../widgets/cart_icon.dart';
-import 'home_tab.dart';
-import 'profile_page.dart';
-import 'settings_page.dart';
+import '../app_routes.dart';
 
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
-  final String title;
+class MyHomePage extends StatelessWidget {
+  final Widget child;
 
-  @override
-  State<MyHomePage> createState() => _MyHomePageState();
-}
+  const MyHomePage({super.key, required this.child});
 
-class _MyHomePageState extends State<MyHomePage> {
+  int _calculateIndex(BuildContext context) {
+    final location = GoRouterState.of(context).uri.toString();
 
-  int _currentIndex = 0;
+    if (location.startsWith(AppRoute.profile.path)) return 1;
+    if (location.startsWith(AppRoute.settings.path)) return 2;
+    return 0;
+  }
 
-  final List<Widget> _pages = const [
-    HomeTab(),
-    ProfilePage(),
-    SettingsPage(),
-  ];
+  void _onTap(BuildContext context, int index) {
+    switch (index) {
+      case 0:
+        context.go(AppRoute.home.path);
+        break;
+      case 1:
+        context.go(AppRoute.profile.path);
+        break;
+      case 2:
+        context.go(AppRoute.settings.path);
+        break;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
+    final currentIndex = _calculateIndex(context);
+
     return Scaffold(
       appBar: AppBar(
         title: const Text("Shop App"),
-        actions: const [
-          CartIcon(),
-        ],
-        
+        actions: const [CartIcon()],
       ),
-
-      
-      body: IndexedStack(
-        index: _currentIndex,
-        children: _pages,
-      ),
-
+      body: child,
       bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _currentIndex,
-        onTap: (index) {
-          setState(() {
-            _currentIndex = index;
-          });
-        },
+        currentIndex: currentIndex,
+        onTap: (index) => _onTap(context, index),
         items: const [
           BottomNavigationBarItem(
             icon: Icon(Icons.home),
@@ -62,7 +59,5 @@ class _MyHomePageState extends State<MyHomePage> {
         ],
       ),
     );
-
   }
 }
-
